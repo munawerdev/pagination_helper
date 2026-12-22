@@ -1,34 +1,57 @@
-# Flutter Pagination Helper
+![Pagination Helper — Flutter list and grid pagination](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/docs/cover.png)
 
-![Pagination Helper showcase](assets/logo/showcase_banner.svg)
+# Pagination Helper
 
-A state-management-agnostic Flutter package for paginated lists and grids.
+**Build smooth infinite scrolling in Flutter with reusable list and grid widgets.** Connect your existing state management to offset or page-based fetching.
 
-## Requirements
+[![pub package](https://img.shields.io/pub/v/pagination_helper.svg)](https://pub.dev/packages/pagination_helper)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.3%2B-02569B)](https://flutter.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-- Flutter 3.50.3 or newer
-- Dart 3.14.3 or newer, below 4.0.0
+## Why Pagination Helper?
 
-## Installation
+![Three pagination problems and the corresponding widgets and mixin](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/docs/problem-solution.png)
 
-Add the package to your `pubspec.yaml`.
+| When your app needs | Use |
+| --- | --- |
+| Automatic loading near the end of a list | `PaginatedListView` |
+| A responsive grid with pagination | `PaginatedGridView` |
+| Offset or page fetching with loading and error callbacks | `PaginationMixin` |
+
+## See it in action
+
+![Live grid demo with illustrated cards, list and grid controls, and loading progress](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/docs/live-demo.png)
+
+The example lets you switch between list and grid, load another page, refresh, and retry a simulated failure.
+
+<details>
+<summary>View the showcase overview</summary>
+
+![Showcase overview with the pagination hero and problem cards](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/docs/overview.png)
+
+</details>
+
+## Getting started
+
+### 1. Install
 
 ```yaml
 dependencies:
-  pagination_helper: ^2.0.0
+  pagination_helper: ^2.0.1
+  material_ui: ^1.14.0
 ```
 
-Run `flutter pub get`, then import the package.
+```bash
+flutter pub get
+```
+
+Import the package and use `package:material_ui/material_ui.dart` for your app's Material widgets and theme.
 
 ```dart
 import 'package:pagination_helper/pagination_helper.dart';
 ```
 
-The widgets use `material_ui` for Material components. Import
-`package:material_ui/material_ui.dart` for your app's Material widgets and
-theme as well.
-
-## List and grid views
+### 2. Display a list
 
 ```dart
 PaginatedListView<Product>(
@@ -40,34 +63,9 @@ PaginatedListView<Product>(
 )
 ```
 
-```dart
-PaginatedGridView<Product>(
-  items: products,
-  isLoadingMore: isLoadingMore,
-  crossAxisCount: 2,
-  childAspectRatio: 1.2,
-  onLoadMore: loadMore,
-  itemBuilder: (context, product, index) => ProductCard(product: product),
-)
-```
+For a grid, replace the view with `PaginatedGridView<Product>` and set `crossAxisCount`. Both views support custom loading widgets, scroll controllers, padding, physics, and a configurable `loadMoreThreshold`.
 
-Provide `onRefresh` to enable pull-to-refresh. Both views accept a
-`scrollController`, `loadMoreThreshold` (default 200 logical pixels),
-`loadingWidget`, `showLoadingIndicator`, `padding`, `physics`, and
-`shrinkWrap`. The grid also accepts `crossAxisSpacing` and
-`mainAxisSpacing`.
-
-The views request more data near the end of the scroll range. Update
-`isLoadingMore` while a request is in progress and update `items` when it
-finishes. A completed request allows another attempt, including after an error.
-For short lists, the views can request more after layout until the viewport
-fills. Your callback should stop fetching when the server reports no more data.
-
-## Pagination mixin
-
-Mix `PaginationMixin` into a state holder and provide your fetch, merge, and
-state update functions. The following example assumes the first page has
-already been loaded and `state.data.total` contains the server's total.
+### 3. Connect your data
 
 ```dart
 class ProductCubit extends Cubit<ProductState> with PaginationMixin {
@@ -95,23 +93,9 @@ class ProductCubit extends Cubit<ProductState> with PaginationMixin {
 }
 ```
 
-`loadMoreData` stops when the current count reaches the total or loading is
-already in progress. Fetch errors are passed to `updateState` and the optional
-`onError` callback. Load the first page separately when the total is unknown
-or initialized to zero.
+This example assumes the first page and total are already available. Load the first page separately when the total is unknown. Use `loadMoreWithPage` for a one-based page API and pass `nextPage` when the item count cannot identify the next page.
 
-For page-based APIs, use `loadMoreWithPage` with the same arguments. Its
-fetch callback receives a one-based page number and the limit. By default the
-next page is calculated from the item count, assuming completed pages contain
-`limit` items. Supply `nextPage` explicitly when pages can be shorter or items
-are filtered. Both methods require a positive limit.
-
-## Explore the showcase
-
-The example app includes an overview of the problems pagination solves, an
-interactive list and grid playground, and copyable integration snippets.
-The playground demonstrates automatic loading, manual loading, and retrying a
-simulated failure.
+## Explore the example
 
 ```bash
 cd example
@@ -119,10 +103,10 @@ flutter pub get
 flutter run -d chrome
 ```
 
-## Development
+## Requirements
 
-Run `flutter analyze` and `flutter test` from the package root. The
-`example/` directory contains a sample app.
+- Flutter 3.50.3 or newer
+- Dart 3.14.3 or newer, below 4.0.0
 
 ## License
 

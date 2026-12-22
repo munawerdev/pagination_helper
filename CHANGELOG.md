@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.1]
+
+### Documentation
+- Add a designed PNG cover, problem-to-solution diagram, and showcase screenshots.
+- Declare screenshots for the pub.dev package gallery.
+- Refresh the README with visual examples and integration guidance.
+
 ## [2.0.0]
 
 ### Breaking changes

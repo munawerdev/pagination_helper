@@ -1,9 +1,15 @@
 name: pagination_helper
 description: A lightweight and reusable Flutter package for implementing pagination with minimal boilerplate. Includes paginated list/grid views and a powerful pagination mixin.
-version: 2.0.0
+version: 2.0.1
 homepage: https://github.com/munawerdev/pagination_helper
 repository: https://github.com/munawerdev/pagination_helper
 issue_tracker: https://github.com/munawerdev/pagination_helper/issues
+screenshots:
+  - description: 'Live grid pagination with loading controls and progress.'
+    path: assets/docs/live-demo.png
+  - description: 'Package overview showing the pagination workflow and problem solutions.'
+    path: assets/docs/overview.png
+
 topics:
   - pagination
   - infinite-scroll

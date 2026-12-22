@@ -18,3 +18,6 @@ lib/example/**
 # Historical screenshots are kept in the repository.
 screenshots/**
 assets/screenshots/**
+
+# Documentation image generator is for repository development.
+example/tool/**
