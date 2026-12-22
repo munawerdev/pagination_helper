@@ -141,7 +141,7 @@ Future<void> capture(WidgetTester tester, String filename) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 1);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('../assets/docs/$filename')
+    File('../assets/readme/$filename')
         .writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
@@ -176,7 +176,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await capture(tester, 'cover.png');
+    await capture(tester, 'masthead.png');
 
     tester.view.physicalSize = const Size(430, 820);
     await tester.pumpWidget(
@@ -185,9 +185,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Live demo'));
     await tester.pumpAndSettle();
-    await capture(tester, 'live-demo.png');
+    await capture(tester, 'grid.png');
     await tester.tap(find.text('List'));
     await tester.pumpAndSettle();
-    await capture(tester, 'list-demo.png');
+    await capture(tester, 'list.png');
   });
 }

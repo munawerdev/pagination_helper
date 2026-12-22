@@ -21,3 +21,6 @@ assets/screenshots/**
 
 # Documentation image generator is for repository development.
 example/tool/**
+
+# Previous README images remain in GitHub for older published versions.
+assets/docs/**

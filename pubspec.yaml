@@ -6,9 +6,9 @@ repository: https://github.com/munawerdev/pagination_helper
 issue_tracker: https://github.com/munawerdev/pagination_helper/issues
 screenshots:
   - description: 'Paginated grid with loading and progress controls on a phone.'
-    path: assets/docs/live-demo.png
+    path: assets/readme/grid.png
   - description: 'The same paginated feed displayed as a list.'
-    path: assets/docs/list-demo.png
+    path: assets/readme/list.png
 
 topics:
   - pagination
