@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.2]
+
+### Documentation
+- Redesign the README masthead with a restrained, mobile-readable layout.
+- Replace wide screenshots with phone-sized list and grid captures.
+- Streamline the quick start and update the pub.dev screenshot gallery.
+
 ## [2.0.1]
 
 ### Documentation

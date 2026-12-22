@@ -17,7 +17,7 @@ void main() {
 
       await tester.pumpWidget(const ShowcaseApp());
       await tester.pumpAndSettle();
-      expect(find.text('Infinite scroll,\nunder control.'), findsOneWidget);
+      expect(find.text('Paginated lists\nand grids.'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.tap(find.text('Live demo'));

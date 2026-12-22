@@ -4,11 +4,11 @@ import 'package:pagination_helper/pagination_helper.dart';
 
 void main() => runApp(const ShowcaseApp());
 
-const ink = Color(0xFF192238);
-const muted = Color(0xFF596579);
-const violet = Color(0xFF6255D9);
-const canvas = Color(0xFFF5F6FA);
-const line = Color(0xFFE0E4ED);
+const ink = Color(0xFF172E35);
+const muted = Color(0xFF52646A);
+const accent = Color(0xFF087F73);
+const canvas = Color(0xFFF4F5F1);
+const line = Color(0xFFD5DDD7);
 
 class ShowcaseApp extends StatelessWidget {
   const ShowcaseApp({super.key});
@@ -21,7 +21,7 @@ class ShowcaseApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: canvas,
-        colorScheme: ColorScheme.fromSeed(seedColor: violet),
+        colorScheme: ColorScheme.fromSeed(seedColor: accent),
         textTheme: const TextTheme(
           bodyMedium: TextStyle(color: ink, height: 1.45),
         ),
@@ -62,7 +62,7 @@ class _ShowcaseHomeState extends State<ShowcaseHome> {
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: violet,
+                          color: accent,
                           borderRadius: BorderRadius.circular(13),
                         ),
                         child: const Icon(
@@ -150,7 +150,7 @@ class _ShowcaseHomeState extends State<ShowcaseHome> {
                   ),
                   decoration: BoxDecoration(
                     color: page == i
-                        ? const Color(0xFFEEECFF)
+                        ? const Color(0xFFE1EFEA)
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -161,7 +161,7 @@ class _ShowcaseHomeState extends State<ShowcaseHome> {
                         Icon(
                           icons[i],
                           size: 18,
-                          color: page == i ? violet : muted,
+                          color: page == i ? accent : muted,
                         ),
                         const SizedBox(width: 7),
                       ],
@@ -170,7 +170,7 @@ class _ShowcaseHomeState extends State<ShowcaseHome> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: page == i ? violet : muted,
+                          color: page == i ? accent : muted,
                         ),
                       ),
                     ],
@@ -195,7 +195,7 @@ class _VersionBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
     ),
     child: const Text(
-      'v2.0.1',
+      'v2.0.2',
       style: TextStyle(color: muted, fontWeight: FontWeight.w700, fontSize: 12),
     ),
   );
@@ -225,15 +225,7 @@ class _Overview extends StatelessWidget {
                       clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(28),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Color(0xFF18223D),
-                            Color(0xFF292452),
-                            Color(0xFF40358B),
-                          ],
-                        ),
+                        color: ink,
                       ),
                       child: Padding(
                         padding: EdgeInsets.all(
@@ -288,7 +280,7 @@ class _Overview extends StatelessWidget {
                         final cards = [
                           const _ProblemCard(
                             icon: Icons.swap_vert_rounded,
-                            color: Color(0xFF6255D9),
+                            color: Color(0xFF087F73),
                             title: 'Repeated scroll logic',
                             description: 'Detect the end of a list or grid with a configurable load-more threshold.',
                           ),
@@ -331,14 +323,14 @@ class _Overview extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEAE8FF),
+                        color: const Color(0xFFE1EFEA),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
                         children: [
                           const Icon(
                             Icons.touch_app_outlined,
-                            color: violet,
+                            color: accent,
                             size: 30,
                           ),
                           const SizedBox(width: 14),
@@ -377,7 +369,7 @@ class _Eyebrow extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     text,
     style: const TextStyle(
-      color: violet,
+      color: accent,
       fontSize: 12,
       letterSpacing: 1.8,
       fontWeight: FontWeight.w800,
@@ -395,23 +387,19 @@ class _HeroCopy extends StatelessWidget {
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: const Color(0xFF39365F),
+          color: const Color(0xFF29464A),
           borderRadius: BorderRadius.circular(24),
         ),
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.auto_awesome_rounded,
-              color: Color(0xFFB8AEFF),
-              size: 15,
-            ),
+            Icon(Icons.layers_rounded, color: Color(0xFF9CD9C8), size: 15),
             SizedBox(width: 7),
             Flexible(
               child: Text(
                 'FLUTTER PAGINATION',
                 style: TextStyle(
-                  color: Color(0xFFD3CCFF),
+                  color: Color(0xFFBCE8DB),
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.3,
@@ -423,7 +411,7 @@ class _HeroCopy extends StatelessWidget {
       ),
       const SizedBox(height: 20),
       Text(
-        'Infinite scroll,\nunder control.',
+        'Paginated lists\nand grids.',
         style: TextStyle(
           color: Colors.white,
           fontSize: MediaQuery.sizeOf(context).width < 850 ? 36 : 52,
@@ -434,8 +422,8 @@ class _HeroCopy extends StatelessWidget {
       ),
       const SizedBox(height: 16),
       const Text(
-        'Add paginated lists and grids to your Flutter app with reusable widgets and a state-agnostic mixin.',
-        style: TextStyle(color: Color(0xFFDDDDF2), fontSize: 17, height: 1.5),
+        'Load the next page as people scroll. Connect your data with a state-agnostic mixin.',
+        style: TextStyle(color: Color(0xFFD6E3DE), fontSize: 17, height: 1.5),
       ),
       const SizedBox(height: 24),
       Wrap(
@@ -444,8 +432,8 @@ class _HeroCopy extends StatelessWidget {
         children: [
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFBDB1FF),
-              foregroundColor: const Color(0xFF21164E),
+              backgroundColor: const Color(0xFFB6E5D7),
+              foregroundColor: const Color(0xFF172E35),
               padding: const EdgeInsets.symmetric(horizontal: 19, vertical: 15),
             ),
             onPressed: () => onNavigate(1),
@@ -455,7 +443,7 @@ class _HeroCopy extends StatelessWidget {
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
-              side: const BorderSide(color: Color(0xFF77769E)),
+              side: const BorderSide(color: Color(0xFF68837C)),
               padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 15),
             ),
             onPressed: () => onNavigate(2),
@@ -551,8 +539,8 @@ class _FeedSheet extends StatelessWidget {
     width: 220,
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: const Color(0xFF332F61),
-      border: Border.all(color: const Color(0xFF827BC1)),
+      color: const Color(0xFF254248),
+      border: Border.all(color: const Color(0xFF64847A)),
       borderRadius: BorderRadius.circular(19),
       boxShadow: const [
         BoxShadow(
@@ -571,7 +559,7 @@ class _FeedSheet extends StatelessWidget {
             const Icon(
               Icons.layers_rounded,
               size: 16,
-              color: Color(0xFFBDB1FF),
+              color: Color(0xFFB6E5D7),
             ),
             const SizedBox(width: 7),
             Text(
@@ -591,7 +579,7 @@ class _FeedSheet extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: const Color(0xFF403B70),
+                color: const Color(0xFF315156),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -613,7 +601,7 @@ class _FeedSheet extends StatelessWidget {
                           height: 5,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFB7B2E1),
+                            color: const Color(0xFFB5D0C6),
                             borderRadius: BorderRadius.circular(5),
                           ),
                         ),
@@ -622,7 +610,7 @@ class _FeedSheet extends StatelessWidget {
                           height: 4,
                           width: 40,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF746DA4),
+                            color: const Color(0xFF72958B),
                             borderRadius: BorderRadius.circular(5),
                           ),
                         ),
@@ -871,8 +859,6 @@ class _LiveDemoState extends State<_LiveDemo> with PaginationMixin {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const _Eyebrow('INTERACTIVE PLAYGROUND'),
-                        const SizedBox(height: 5),
                         Text(
                           'Live pagination demo',
                           style: TextStyle(
@@ -884,7 +870,7 @@ class _LiveDemoState extends State<_LiveDemo> with PaginationMixin {
                         ),
                         const SizedBox(height: 4),
                         const Text(
-                          'Scroll to load the next page, or use the controls below.',
+                          'Scroll to load the next page.',
                           style: TextStyle(color: muted),
                         ),
                         const SizedBox(height: 14),
@@ -910,21 +896,39 @@ class _LiveDemoState extends State<_LiveDemo> with PaginationMixin {
                               onSelectionChanged: (value) =>
                                   setState(() => grid = value.first),
                             ),
-                            OutlinedButton.icon(
-                              onPressed: loading ? null : _reset,
-                              icon: const Icon(Icons.refresh_rounded, size: 18),
-                              label: const Text('Reset'),
-                            ),
-                            OutlinedButton.icon(
-                              onPressed: loading || finished
-                                  ? null
-                                  : () => _load(fail: true),
-                              icon: const Icon(
-                                Icons.warning_amber_rounded,
-                                size: 18,
+                            if (compact) ...[
+                              IconButton.outlined(
+                                tooltip: 'Reset',
+                                onPressed: loading ? null : _reset,
+                                icon: const Icon(Icons.refresh_rounded),
                               ),
-                              label: const Text('Test error'),
-                            ),
+                              IconButton.outlined(
+                                tooltip: 'Test error',
+                                onPressed: loading || finished
+                                    ? null
+                                    : () => _load(fail: true),
+                                icon: const Icon(Icons.warning_amber_rounded),
+                              ),
+                            ] else ...[
+                              OutlinedButton.icon(
+                                onPressed: loading ? null : _reset,
+                                icon: const Icon(
+                                  Icons.refresh_rounded,
+                                  size: 18,
+                                ),
+                                label: const Text('Reset'),
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: loading || finished
+                                    ? null
+                                    : () => _load(fail: true),
+                                icon: const Icon(
+                                  Icons.warning_amber_rounded,
+                                  size: 18,
+                                ),
+                                label: const Text('Test error'),
+                              ),
+                            ],
                           ],
                         ),
                       ],
@@ -1010,8 +1014,8 @@ class _LiveDemoState extends State<_LiveDemo> with PaginationMixin {
                         child: LinearProgressIndicator(
                           value: data.items.length / total,
                           minHeight: 5,
-                          backgroundColor: const Color(0xFFEAE7FF),
-                          color: violet,
+                          backgroundColor: const Color(0xFFE1EFEA),
+                          color: accent,
                         ),
                       ),
                       if (error != null)
@@ -1174,28 +1178,21 @@ class _ArtworkPainter extends CustomPainter {
     canvas.save();
     canvas.scale(size.width / 100, size.height / 100);
     final colors = palettes[design % palettes.length];
-    final paint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [colors[1], colors[0]],
-      ).createShader(const Rect.fromLTWH(0, 0, 100, 100));
+    final paint = Paint()..color = colors[0];
     canvas.drawRect(const Rect.fromLTWH(0, 0, 100, 100), paint);
     void shape(Path path, Color a, Color b) {
-      paint.shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [a, b],
-      ).createShader(const Rect.fromLTWH(15, 12, 75, 78));
+      paint
+        ..shader = null
+        ..style = PaintingStyle.fill
+        ..color = a;
       canvas.drawPath(path, paint);
     }
 
     void circle(Offset center, double radius, Color a, Color b) {
-      paint.shader = RadialGradient(
-        center: const Alignment(-.45, -.55),
-        radius: 1.3,
-        colors: [a, b],
-      ).createShader(Rect.fromCircle(center: center, radius: radius));
+      paint
+        ..shader = null
+        ..style = PaintingStyle.fill
+        ..color = a;
       canvas.drawCircle(center, radius, paint);
     }
 
@@ -1372,7 +1369,7 @@ class _Usage extends StatelessWidget {
   const _Usage();
 
   static const install = '''dependencies:
-  pagination_helper: ^2.0.1''';
+  pagination_helper: ^2.0.2''';
   static const widgetCode = '''PaginatedListView<Product>(
   items: products,
   isLoadingMore: isLoadingMore,
@@ -1479,13 +1476,13 @@ class _CodeCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFFEEECFF),
+                color: const Color(0xFFE1EFEA),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 number,
                 style: const TextStyle(
-                  color: violet,
+                  color: accent,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -1518,7 +1515,7 @@ class _CodeCard extends StatelessWidget {
             children: [
               TextButton.icon(
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFFBDB1FF),
+                  foregroundColor: const Color(0xFFB6E5D7),
                 ),
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: code));
