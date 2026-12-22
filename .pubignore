@@ -14,3 +14,7 @@ lib/example/**
 **/pubspec.lock
 **/.DS_Store
 
+
+# Historical screenshots are kept in the repository.
+screenshots/**
+assets/screenshots/**

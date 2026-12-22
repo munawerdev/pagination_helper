@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360" role="img" aria-labelledby="title desc">
+  <title id="title">Pagination Helper</title>
+  <desc id="desc">Flutter pagination widgets and a state-agnostic mixin, illustrated with a paged feed.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#18223d"/><stop offset=".58" stop-color="#292452"/><stop offset="1" stop-color="#40358b"/></linearGradient>
+    <linearGradient id="tile" x2="1" y2="1"><stop stop-color="#7662e5"/><stop offset="1" stop-color="#443b99"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b9adff" opacity=".22"/></pattern>
+    <clipPath id="clip"><rect width="1120" height="360" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1120" height="360" fill="url(#bg)"/>
+    <rect x="660" width="460" height="360" fill="url(#dots)"/>
+    <g fill="none" stroke="#9e90ff" opacity=".22">
+      <ellipse cx="890" cy="180" rx="160" ry="105"/>
+      <ellipse cx="890" cy="180" rx="205" ry="139"/>
+      <ellipse cx="890" cy="180" rx="255" ry="176"/>
+    </g>
+    <rect x="46" y="37" width="182" height="31" rx="15.5" fill="#39365f"/>
+    <text x="61" y="57" fill="#d3ccff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">FLUTTER PACKAGE</text>
+    <g font-family="Arial, sans-serif">
+      <text x="46" y="137" fill="#fff" font-size="53" font-weight="700" letter-spacing="-2">Infinite scroll,</text>
+      <text x="46" y="194" fill="#fff" font-size="53" font-weight="700" letter-spacing="-2">under control.</text>
+      <text x="48" y="231" fill="#ddddf2" font-size="19">Reusable paginated lists, grids, and state-agnostic logic.</text>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#e5dfff">
+      <rect x="48" y="266" width="108" height="35" rx="17" fill="#403b70"/><text x="69" y="288">List view</text>
+      <rect x="168" y="266" width="110" height="35" rx="17" fill="#403b70"/><text x="189" y="288">Grid view</text>
+      <rect x="290" y="266" width="145" height="35" rx="17" fill="#403b70"/><text x="312" y="288">Pagination mixin</text>
+    </g>
+    <rect x="748" y="46" width="280" height="268" rx="22" fill="#191734" opacity=".5"/>
+    <rect x="740" y="36" width="280" height="268" rx="22" fill="#302d59" stroke="#7771b8"/>
+    <g font-family="Arial, sans-serif" font-weight="700">
+      <text x="762" y="65" fill="#e7e3ff" font-size="15">Paged feed</text>
+      <g>
+        <rect x="760" y="80" width="240" height="52" rx="11" fill="#403b70"/>
+        <rect x="771" y="91" width="30" height="30" rx="8" fill="#9f91ff"/>
+        <rect x="812" y="94" width="139" height="6" rx="3" fill="#b7b2e1"/>
+        <rect x="812" y="107" width="70" height="5" rx="2.5" fill="#746da4"/>
+        <rect x="760" y="140" width="240" height="52" rx="11" fill="#403b70"/>
+        <rect x="771" y="151" width="30" height="30" rx="8" fill="#60d5ca"/>
+        <rect x="812" y="154" width="119" height="6" rx="3" fill="#b7b2e1"/>
+        <rect x="812" y="167" width="60" height="5" rx="2.5" fill="#746da4"/>
+        <rect x="760" y="200" width="240" height="52" rx="11" fill="#403b70"/>
+        <rect x="771" y="211" width="30" height="30" rx="8" fill="#f0b777"/>
+        <rect x="812" y="214" width="131" height="6" rx="3" fill="#b7b2e1"/>
+        <rect x="812" y="227" width="76" height="5" rx="2.5" fill="#746da4"/>
+      </g>
+      <circle cx="813" cy="277" r="5" fill="#79e2d4"/>
+      <text x="825" y="281" fill="#b9ede6" font-size="12">Next page ready</text>
+    </g>
+    <circle cx="704" cy="97" r="4" fill="#9f91ff"/><circle cx="1052" cy="236" r="5" fill="#9f91ff"/>
+  </g>
+</svg>

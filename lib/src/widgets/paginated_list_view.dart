@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A reusable paginated list view widget that handles infinite scrolling
 /// and loading more functionality automatically.
@@ -81,25 +81,67 @@ class PaginatedListView<T> extends StatefulWidget {
 class _PaginatedListViewState<T> extends State<PaginatedListView<T>> {
   late ScrollController _scrollController;
   bool _hasTriggeredLoadMore = false;
+  bool _ownsController = false;
 
   @override
   void initState() {
     super.initState();
+    _attachController();
+    _scheduleExtentCheck();
+  }
+
+  void _attachController() {
+    _ownsController = widget.scrollController == null;
     _scrollController = widget.scrollController ?? ScrollController();
     _scrollController.addListener(_onScroll);
   }
 
-  @override
-  void dispose() {
-    if (widget.scrollController == null) {
+  void _detachController() {
+    _scrollController.removeListener(_onScroll);
+    if (_ownsController) {
       _scrollController.dispose();
     }
+  }
+
+  @override
+  void didUpdateWidget(covariant PaginatedListView<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.scrollController != widget.scrollController) {
+      _detachController();
+      _attachController();
+      _hasTriggeredLoadMore = false;
+      _scheduleExtentCheck();
+    }
+    if ((oldWidget.isLoadingMore && !widget.isLoadingMore) ||
+        oldWidget.items.length != widget.items.length) {
+      _hasTriggeredLoadMore = false;
+    }
+    if (oldWidget.items.length != widget.items.length) {
+      _scheduleExtentCheck();
+    }
+  }
+
+  void _scheduleExtentCheck() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.items.isNotEmpty) {
+        _onScroll();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _detachController();
     super.dispose();
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - widget.loadMoreThreshold) {
+    if (!_scrollController.hasClients ||
+        _scrollController.positions.length != 1 ||
+        !_scrollController.position.hasContentDimensions) {
+      return;
+    }
+    if (_scrollController.position.extentAfter <= widget.loadMoreThreshold) {
       if (!widget.isLoadingMore && !_hasTriggeredLoadMore) {
         _hasTriggeredLoadMore = true;
         widget.onLoadMore();
@@ -111,32 +153,33 @@ class _PaginatedListViewState<T> extends State<PaginatedListView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final itemCount = widget.items.length +
+    final itemCount =
+        widget.items.length +
         (widget.showLoadingIndicator && widget.isLoadingMore ? 1 : 0);
 
-    return RefreshIndicator.adaptive(
-      onRefresh: widget.onRefresh ?? () async {},
-      child: ListView.builder(
-        controller: _scrollController,
-        padding: widget.padding,
-        physics: widget.physics,
-        shrinkWrap: widget.shrinkWrap,
-        itemCount: itemCount,
-        itemBuilder: (context, index) {
-          if (index >= widget.items.length) {
-            // Show loading indicator at bottom
-            return widget.loadingWidget ??
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
-                  child: const Center(
-                    child: CircularProgressIndicator.adaptive(),
-                  ),
-                );
-          }
+    final scrollView = ListView.builder(
+      controller: _scrollController,
+      padding: widget.padding,
+      physics: widget.physics,
+      shrinkWrap: widget.shrinkWrap,
+      itemCount: itemCount,
+      itemBuilder: (context, index) {
+        if (index >= widget.items.length) {
+          // Show loading indicator at bottom
+          return widget.loadingWidget ??
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: const Center(
+                  child: CircularProgressIndicator.adaptive(),
+                ),
+              );
+        }
 
-          return widget.itemBuilder(context, widget.items[index], index);
-        },
-      ),
+        return widget.itemBuilder(context, widget.items[index], index);
+      },
     );
+    final onRefresh = widget.onRefresh;
+    if (onRefresh == null) return scrollView;
+    return RefreshIndicator.adaptive(onRefresh: onRefresh, child: scrollView);
   }
 }

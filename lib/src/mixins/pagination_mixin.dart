@@ -75,12 +75,15 @@ mixin PaginationMixin {
     required int Function(TData) getCurrentCount,
     required int Function(TData) getTotalCount,
     required void Function(bool isLoadingMore, TData? data, String? error)
-        updateState,
+    updateState,
     required TData currentData,
     required bool isCurrentlyLoading,
     int limit = 10,
     void Function(dynamic error)? onError,
   }) async {
+    if (limit <= 0) {
+      throw ArgumentError.value(limit, 'limit', 'Must be positive');
+    }
     // Early return if loading or no more data
     if (isCurrentlyLoading ||
         getCurrentCount(currentData) >= getTotalCount(currentData)) {
@@ -103,18 +106,27 @@ mixin PaginationMixin {
   /// Page-based pagination (traditional page 1, 2, 3...)
   ///
   /// Use this when your API expects page numbers instead of offsets
+  /// Supply [nextPage] when the item count cannot reliably identify the next
+  /// page, for example when earlier pages contain fewer than [limit] items.
   Future<void> loadMoreWithPage<TData>({
     required Future<TData> Function(int page, int limit) fetchData,
     required TData Function(TData current, TData newData) mergeData,
     required int Function(TData) getCurrentCount,
     required int Function(TData) getTotalCount,
     required void Function(bool isLoadingMore, TData? data, String? error)
-        updateState,
+    updateState,
     required TData currentData,
     required bool isCurrentlyLoading,
     int limit = 10,
+    int? nextPage,
     void Function(dynamic error)? onError,
   }) async {
+    if (limit <= 0) {
+      throw ArgumentError.value(limit, 'limit', 'Must be positive');
+    }
+    if (nextPage != null && nextPage < 1) {
+      throw ArgumentError.value(nextPage, 'nextPage', 'Must be at least 1');
+    }
     if (isCurrentlyLoading ||
         getCurrentCount(currentData) >= getTotalCount(currentData)) {
       return;
@@ -123,9 +135,8 @@ mixin PaginationMixin {
     updateState(true, null, null);
 
     try {
-      // Calculate current page (1-indexed)
-      final currentPage = (getCurrentCount(currentData) / limit).ceil() + 1;
-      final newData = await fetchData(currentPage, limit);
+      final page = nextPage ?? (getCurrentCount(currentData) ~/ limit) + 1;
+      final newData = await fetchData(page, limit);
       final mergedData = mergeData(currentData, newData);
       updateState(false, mergedData, null);
     } catch (e) {

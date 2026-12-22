@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0]
+
+### Breaking changes
+- Require Flutter 3.50.3 and Dart 3.14.3 or newer.
+- Use material_ui for Material components. Import
+  `package:material_ui/material_ui.dart` for app Material widgets and themes.
+
+### Added
+- Responsive showcase with illustrated live list and grid demos.
+- Copyable integration examples and a web entry point.
+- Regression tests for pagination, controller lifecycle, and responsive layouts.
+
+### Fixed
+- Fix initial loading in the example, retry behavior, and controller cleanup.
+- Correct page calculation and allow an explicit next page.
+
 ## [1.0.0] - 2024-11-03
 
 ### Added

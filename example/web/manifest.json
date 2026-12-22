@@ -1,0 +1,11 @@
+{
+  "name": "Pagination Helper Showcase",
+  "short_name": "Pagination Helper",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#192238",
+  "theme_color": "#192238",
+  "icons": [
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

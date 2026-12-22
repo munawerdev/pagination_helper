@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#192238">
+  <meta name="description" content="Explore Flutter Pagination Helper with interactive list and grid demos.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <title>Pagination Helper · Showcase</title>
+  <style>
+    html, body { margin: 0; background: #192238; }
+    #loading { display: grid; min-height: 100vh; place-items: center; color: #ddd8ff; font: 600 16px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading Pagination Helper…</div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('loading')?.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
