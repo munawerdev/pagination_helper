@@ -1,4 +1,4 @@
-![Pagination Helper — infinite scrolling for Flutter lists and grids](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/readme/masthead.png)
+![Pagination Helper — infinite scrolling for Flutter lists and grids](https://raw.githubusercontent.com/munawerdev/pagination_helper/44425f06c25d8c06609f129818f3d1ad99bad8ec/assets/readme/masthead.png)
 
 A small Flutter toolkit for loading the next page as a user scrolls. Use the list and grid widgets with your own state management, or use the mixin to handle fetching and merging pages.
 
@@ -44,7 +44,7 @@ disable pull-to-refresh.
 
 ## In the example app
 
-![Phone-sized screenshot of the paginated grid demo](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/readme/grid.png)
+![Phone-sized screenshot of the paginated grid demo](https://raw.githubusercontent.com/munawerdev/pagination_helper/44425f06c25d8c06609f129818f3d1ad99bad8ec/assets/readme/grid.png)
 
 The demo includes grid and list layouts, a loading indicator, refresh,
 and a simulated failure you can retry.
@@ -52,7 +52,7 @@ and a simulated failure you can retry.
 <details>
 <summary>View the list layout</summary>
 
-![Phone-sized screenshot of the paginated list demo](https://raw.githubusercontent.com/munawerdev/pagination_helper/main/assets/readme/list.png)
+![Phone-sized screenshot of the paginated list demo](https://raw.githubusercontent.com/munawerdev/pagination_helper/44425f06c25d8c06609f129818f3d1ad99bad8ec/assets/readme/list.png)
 
 </details>
 
