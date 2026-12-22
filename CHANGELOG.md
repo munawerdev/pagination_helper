@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.3]
+
+### Documentation
+- Simplify installation and organize the README around the existing code screenshots.
+- Use the original integration screenshots in the pub.dev gallery.
+
 ## [2.0.2]
 
 ### Documentation

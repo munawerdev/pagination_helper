@@ -15,12 +15,8 @@ lib/example/**
 **/.DS_Store
 
 
-# Historical screenshots are kept in the repository.
+# Duplicate historical screenshots are kept in the repository.
 screenshots/**
-assets/screenshots/**
-
-# Documentation image generator is for repository development.
-example/tool/**
 
 # Previous README images remain in GitHub for older published versions.
 assets/docs/**
