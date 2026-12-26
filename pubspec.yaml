@@ -1,13 +1,13 @@
 name: pagination_helper
 description: Infinite scrolling for Flutter lists and grids, with pull-to-refresh and a state management independent pagination mixin.
-version: 2.1.0
+version: 2.1.1
 homepage: https://github.com/munawerdev/pagination_helper
 repository: https://github.com/munawerdev/pagination_helper
 issue_tracker: https://github.com/munawerdev/pagination_helper/issues
 screenshots:
-  - description: 'Interactive example showing a paginated grid and loading progress.'
+  - description: "Interactive example showing a paginated grid and loading progress."
     path: assets/docs/live-demo.png
-  - description: 'Package showcase introducing the list, grid and mixin workflow.'
+  - description: "Package showcase introducing the list, grid and mixin workflow."
     path: assets/docs/overview.png
 
 topics:
@@ -18,7 +18,7 @@ topics:
   - mixin
 
 environment:
-  sdk: '>=3.14.3 <4.0.0'
+  sdk: ">=3.14.3 <4.0.0"
   flutter: ">=3.50.3"
 
 dependencies:

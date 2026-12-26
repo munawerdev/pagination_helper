@@ -2,28 +2,33 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.1.0]
+## [2.1.1]
 
 ### Added
+
 - Add `hasMore` to both paginated views to stop requesting pages when the data is complete.
 
 ### Changed
+
 - Enable pull-to-refresh on short lists and grids when no custom scroll physics is supplied.
 - Simplify the README and move the full state model, ViewModel, and UI guide to the tutorial.
 - Refresh the pub.dev screenshot gallery and package description.
 
 ### Fixed
+
 - Avoid requesting another page from an empty view. Load the first page in your state holder.
 
 ## [2.0.3]
 
 ### Documentation
+
 - Simplify installation and organize the README around the existing code screenshots.
 - Use the original integration screenshots in the pub.dev gallery.
 
 ## [2.0.2]
 
 ### Documentation
+
 - Redesign the README masthead with a restrained, mobile-readable layout.
 - Replace wide screenshots with phone-sized list and grid captures.
 - Streamline the quick start and update the pub.dev screenshot gallery.
@@ -31,6 +36,7 @@ All notable changes to this project will be documented in this file.
 ## [2.0.1]
 
 ### Documentation
+
 - Add a designed PNG cover, problem-to-solution diagram, and showcase screenshots.
 - Declare screenshots for the pub.dev package gallery.
 - Refresh the README with visual examples and integration guidance.
@@ -38,22 +44,26 @@ All notable changes to this project will be documented in this file.
 ## [2.0.0]
 
 ### Breaking changes
+
 - Require Flutter 3.50.3 and Dart 3.14.3 or newer.
 - Use material_ui for Material components. Import
   `package:material_ui/material_ui.dart` for app Material widgets and themes.
 
 ### Added
+
 - Responsive showcase with illustrated live list and grid demos.
 - Copyable integration examples and a web entry point.
 - Regression tests for pagination, controller lifecycle, and responsive layouts.
 
 ### Fixed
+
 - Fix initial loading in the example, retry behavior, and controller cleanup.
 - Correct page calculation and allow an explicit next page.
 
 ## [1.0.0] - 2024-11-03
 
 ### Added
+
 - Initial release of Flutter Pagination Helper
 - `PaginatedListView` widget with infinite scrolling
 - `PaginatedGridView` widget for grid layouts
@@ -72,6 +82,7 @@ All notable changes to this project will be documented in this file.
 - Built-in error state management
 
 ### Features
+
 - **Universal Compatibility**: Works with ANY state management solution:
   - Flutter Bloc/Cubit
   - Provider/ChangeNotifier
@@ -90,6 +101,7 @@ All notable changes to this project will be documented in this file.
 - Simple error handling with updateState callback
 
 ### Design Philosophy
+
 - No coupling to specific state management frameworks
 - Users provide their own `updateState` callback
 - fetchData returns data directly (throws on error)
@@ -99,6 +111,7 @@ All notable changes to this project will be documented in this file.
 ## [1.0.2] - 2025-11-03
 
 ### Changed
+
 - Bump version for pub.dev release.
 - Add `example/` Flutter app at package root.
 - Add `repository`, `issue_tracker`, and `topics` to `pubspec.yaml`.
@@ -108,11 +121,13 @@ All notable changes to this project will be documented in this file.
 ## [1.0.3] - 2025-11-25
 
 ### Changed
+
 - Updated README documentation with improved structure, examples, and API reference
 
 ## [Unreleased]
 
 ### Planned
+
 - Performance optimizations
 - More examples and use cases
 - Sliver variants for custom scroll views

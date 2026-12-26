@@ -195,7 +195,7 @@ class _VersionBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
     ),
     child: const Text(
-      'v2.1.0',
+      'v2.1.1',
       style: TextStyle(color: muted, fontWeight: FontWeight.w700, fontSize: 12),
     ),
   );
@@ -1371,7 +1371,7 @@ class _Usage extends StatelessWidget {
   const _Usage();
 
   static const install = '''dependencies:
-  pagination_helper: ^2.1.0''';
+  pagination_helper: ^2.1.1''';
   static const widgetCode = '''PaginatedListView<Product>(
   items: products,
   isLoadingMore: isLoadingMore,
