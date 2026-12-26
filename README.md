@@ -11,7 +11,7 @@ Add the package to your `pubspec.yaml`.
 
 ```yaml
 dependencies:
-  pagination_helper: ^2.0.2
+  pagination_helper: ^2.1.0
 ```
 
 ```bash
