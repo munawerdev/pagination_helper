@@ -151,6 +151,9 @@ flutter pub get
 flutter run -d chrome
 ```
 
+Follow the [step by step tutorial](doc/tutorial.md) for the state model,
+ViewModel and UI page.
+
 See the [example source](https://github.com/munawerdev/pagination_helper/tree/main/example)
 and [API documentation](https://pub.dev/documentation/pagination_helper/latest/).
 
