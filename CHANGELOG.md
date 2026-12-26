@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0]
+
+### Added
+- Add `hasMore` to both paginated views to stop requesting pages when the data is complete.
+
+### Changed
+- Enable pull-to-refresh on short lists and grids when no custom scroll physics is supplied.
+- Simplify the README and move the full state model, ViewModel, and UI guide to the tutorial.
+- Refresh the pub.dev screenshot gallery and package description.
+
+### Fixed
+- Avoid requesting another page from an empty view. Load the first page in your state holder.
+
 ## [2.0.3]
 
 ### Documentation

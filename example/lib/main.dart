@@ -195,7 +195,7 @@ class _VersionBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
     ),
     child: const Text(
-      'v2.0.2',
+      'v2.1.0',
       style: TextStyle(color: muted, fontWeight: FontWeight.w700, fontSize: 12),
     ),
   );
@@ -940,6 +940,7 @@ class _LiveDemoState extends State<_LiveDemo> with PaginationMixin {
                           key: const ValueKey('grid'),
                           items: data.items,
                           isLoadingMore: loading,
+                          hasMore: !finished && error == null,
                           crossAxisCount: columns,
                           childAspectRatio: 1.12,
                           crossAxisSpacing: 12,
@@ -958,6 +959,7 @@ class _LiveDemoState extends State<_LiveDemo> with PaginationMixin {
                           key: const ValueKey('list'),
                           items: data.items,
                           isLoadingMore: loading,
+                          hasMore: !finished && error == null,
                           padding: EdgeInsets.symmetric(
                             horizontal: horizontal,
                             vertical: 8,
@@ -1369,7 +1371,7 @@ class _Usage extends StatelessWidget {
   const _Usage();
 
   static const install = '''dependencies:
-  pagination_helper: ^2.0.2''';
+  pagination_helper: ^2.1.0''';
   static const widgetCode = '''PaginatedListView<Product>(
   items: products,
   isLoadingMore: isLoadingMore,

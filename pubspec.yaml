@@ -1,16 +1,14 @@
 name: pagination_helper
-description: A lightweight and reusable Flutter package for implementing pagination with minimal boilerplate. Includes paginated list/grid views and a powerful pagination mixin.
-version: 2.0.3
+description: Infinite scrolling for Flutter lists and grids, with pull-to-refresh and a state management independent pagination mixin.
+version: 2.1.0
 homepage: https://github.com/munawerdev/pagination_helper
 repository: https://github.com/munawerdev/pagination_helper
 issue_tracker: https://github.com/munawerdev/pagination_helper/issues
 screenshots:
-  - description: 'Paginated list view integrated with a Cubit screen.'
-    path: assets/screenshots/code1.png
-  - description: 'Example Cubit pagination integration.'
-    path: assets/screenshots/code2.png
-  - description: 'Example state model for a paginated screen.'
-    path: assets/screenshots/code3.png
+  - description: 'Interactive example showing a paginated grid and loading progress.'
+    path: assets/docs/live-demo.png
+  - description: 'Package showcase introducing the list, grid and mixin workflow.'
+    path: assets/docs/overview.png
 
 topics:
   - pagination

@@ -21,6 +21,9 @@ class PaginatedListView<T> extends StatefulWidget {
   /// Whether currently loading more items
   final bool isLoadingMore;
 
+  /// Whether another page can be requested. Set to false when paging ends.
+  final bool hasMore;
+
   /// Callback when more items should be loaded
   final VoidCallback onLoadMore;
 
@@ -64,6 +67,7 @@ class PaginatedListView<T> extends StatefulWidget {
     required this.isLoadingMore,
     required this.itemBuilder,
     required this.onLoadMore,
+    this.hasMore = true,
     this.onRefresh,
     this.loadingWidget,
     this.scrollController,
@@ -113,10 +117,12 @@ class _PaginatedListViewState<T> extends State<PaginatedListView<T>> {
       _scheduleExtentCheck();
     }
     if ((oldWidget.isLoadingMore && !widget.isLoadingMore) ||
+        oldWidget.hasMore != widget.hasMore ||
         oldWidget.items.length != widget.items.length) {
       _hasTriggeredLoadMore = false;
     }
-    if (oldWidget.items.length != widget.items.length) {
+    if (oldWidget.items.length != widget.items.length ||
+        (!oldWidget.hasMore && widget.hasMore)) {
       _scheduleExtentCheck();
     }
   }
@@ -136,7 +142,9 @@ class _PaginatedListViewState<T> extends State<PaginatedListView<T>> {
   }
 
   void _onScroll() {
-    if (!_scrollController.hasClients ||
+    if (!widget.hasMore ||
+        widget.items.isEmpty ||
+        !_scrollController.hasClients ||
         _scrollController.positions.length != 1 ||
         !_scrollController.position.hasContentDimensions) {
       return;
@@ -160,7 +168,11 @@ class _PaginatedListViewState<T> extends State<PaginatedListView<T>> {
     final scrollView = ListView.builder(
       controller: _scrollController,
       padding: widget.padding,
-      physics: widget.physics,
+      physics:
+          widget.physics ??
+          (widget.onRefresh != null
+              ? const AlwaysScrollableScrollPhysics()
+              : null),
       shrinkWrap: widget.shrinkWrap,
       itemCount: itemCount,
       itemBuilder: (context, index) {

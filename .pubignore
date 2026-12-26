@@ -17,6 +17,4 @@ lib/example/**
 
 # Duplicate historical screenshots are kept in the repository.
 screenshots/**
-
-# Previous README images remain in GitHub for older published versions.
-assets/docs/**
+assets/screenshots/**
